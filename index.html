@@ -40,6 +40,7 @@ button,input,select,textarea{font:inherit}
 
 /* one material: frosted night glass */
 .frost.solid{background:rgba(20,18,43,.96)}
+@media (hover:none),(max-width:900px){.frost{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(20,18,43,.92)!important}}
 .frost{background:var(--frost);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.09)}
 
 /* buttons: pills */
@@ -1087,7 +1088,7 @@ const canvas = document.getElementById("scene");
 const status = document.getElementById("loadmsg");
 const small = innerWidth < 760 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.4 : 1.75));
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1 : 1.5));
 renderer.shadowMap.enabled = !small;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1181,8 +1182,11 @@ function fall(pts, speed, dt, t) {
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mouse = { x: 0, y: 0 };
 if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; });
+let lastW = 0, lastH = 0;
 function size() {
-  const w = innerWidth, h = innerHeight;
+  const w = innerWidth, h = canvas.clientHeight || innerHeight;
+  if (w === lastW && Math.abs(h - lastH) < 160 && lastH) return;
+  lastW = w; lastH = h;
   renderer.setSize(w, h, false); composer.setSize(w, h); bloom.setSize(w, h);
   camera.aspect = w / h; camera.fov = w < 700 ? 60 : 40; camera.updateProjectionMatrix();
 }
@@ -1211,7 +1215,8 @@ function anchors() {
 // anchors are measured only while the main page is visible: on the form or a legal page every section reads 0
 let A = anchors();
 const remeasure = () => requestAnimationFrame(() => { if (!document.body.classList.contains("applying") && !document.body.classList.contains("reading")) A = anchors(); });
-addEventListener("resize", remeasure); addEventListener("load", remeasure); setTimeout(remeasure, 1500);
+let lastAW = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== lastAW) { lastAW = innerWidth; remeasure(); } }); addEventListener("load", remeasure); setTimeout(remeasure, 1500);
 new MutationObserver(remeasure).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 document.fonts && document.fonts.ready.then(remeasure);
 function targetPose() {
