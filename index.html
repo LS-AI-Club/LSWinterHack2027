@@ -66,6 +66,9 @@ nav .links a:hover{color:#fff}
 .langs{display:flex;border-radius:999px;background:#2A2650;padding:3px}
 .langs button{background:none;border:0;color:var(--soft);padding:4px 10px;border-radius:999px;cursor:pointer;font-size:14px;min-height:32px}
 .langs button[aria-pressed=true]{background:#F4F1F6;color:var(--night);font-weight:700}
+.mlangs{display:none}
+header .btn{white-space:nowrap}
+.place,.sub,.hero h1{text-wrap:balance}
 .menu-btn{display:none;background:none;border:0;color:#F4F1F6;width:44px;height:44px;border-radius:50%;cursor:pointer}
 .menu-btn svg{width:22px;height:22px}
 
@@ -76,7 +79,7 @@ main{position:relative;z-index:1}
 /* hero */
 .hero{position:relative;height:calc(100svh - 65px);min-height:620px;max-height:960px;overflow:hidden}
 .hero-text{position:relative;z-index:2;text-align:center;padding:clamp(36px,8vh,88px) 16px 0}
-.hero h1{font-size:clamp(60px,10vw,138px);line-height:.88;letter-spacing:.005em}
+.hero h1{font-size:clamp(44px,14vw,138px);line-height:.88;letter-spacing:.005em}
 .hero h1 b{color:var(--pink);font-weight:900}
 .sub{font-size:clamp(17px,1.9vw,20px);max-width:34rem;margin:18px auto 0;color:#F4F1F6;text-shadow:0 1px 2px rgba(10,8,25,.9),0 0 18px rgba(10,8,25,.85)}
 .hero-fade{position:absolute;left:0;right:0;bottom:0;height:42%;z-index:1;background:linear-gradient(to bottom,rgba(20,18,43,0),rgba(20,18,43,.82) 60%,#14122B);pointer-events:none}
@@ -92,7 +95,7 @@ main{position:relative;z-index:1}
 .scene-band{position:relative;min-height:125vh;display:flex;align-items:center;padding:14vh max(5vw,16px)}
 .scene-band.right{justify-content:flex-end}
 .panel{width:min(640px,100%);border-radius:var(--r);padding:clamp(26px,3.6vw,46px);box-shadow:0 24px 60px rgba(6,5,18,.45)}
-.panel h2{font-size:clamp(40px,5vw,64px);margin-bottom:18px}
+.panel h2{font-size:clamp(34px,calc(4vw + 20px),64px);margin-bottom:18px}
 .panel .lead{color:var(--soft);font-size:18px}
 .nova{font-weight:700;color:var(--lime);margin-bottom:14px;font-size:16px}
 .panel p{max-width:58ch}
@@ -247,7 +250,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 .pending{background:#FFF0B8;padding:0 4px;border-radius:4px}
 
 /* mobile menu */
-#mnav{position:fixed;inset:65px 0 auto 0;z-index:28;padding:16px max(4vw,16px) 24px;display:none;flex-direction:column;gap:6px;border-width:0 0 1px}
+#mnav{background:rgba(20,18,43,.98);position:fixed;inset:65px 0 auto 0;z-index:28;padding:16px max(4vw,16px) 24px;display:none;flex-direction:column;gap:6px;border-width:0 0 1px}
 #mnav.open{display:flex}
 #mnav a{padding:12px 0;font-size:20px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
 
@@ -255,7 +258,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 @media(max-width:900px){body.applying #apply{grid-template-columns:1fr}.apply-art{min-height:180px}.apply-form.soon{justify-content:flex-start}.apply-form.soon .back{position:static}.apply-form.soon .done{padding:8px 0 24px}}
 @media(max-width:600px){.partners{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.partner{padding:8px;min-height:0;border-radius:16px}.partner .slot{height:72px;font-size:13px;line-height:1.25;text-align:center;padding:0 6px}.partner .badge{display:none}.partner.cta{grid-column:1/-1;padding:20px}}
 @media(max-width:700px){.scene-band,.scene-band.right{align-items:flex-end;justify-content:center;padding-top:55vh;min-height:auto}.panel{border-radius:20px}}
-@media(max-width:600px){.brand span{display:none}.club{font-size:22px}.langs button{padding:4px 8px}header{gap:10px}nav{gap:10px}.hero-foot{justify-content:center;text-align:center}.hero-foot .actions{justify-content:center;width:100%}.facts{grid-template-columns:1fr}.role{padding:16px}}
+@media(max-width:600px){nav .langs{display:none}#mnav .mlangs{display:flex;align-self:flex-start;margin-top:14px}#mnav .mlangs button{min-height:40px;padding:6px 16px;font-size:16px}.brand span{display:none}.club{font-size:22px}.langs button{padding:4px 8px}header{gap:10px}nav{gap:10px}.hero-foot{justify-content:center;text-align:center}.hero-foot .actions{justify-content:center;width:100%}.facts{grid-template-columns:1fr}.role{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none;opacity:1;transform:none}.btn,.role{transition:none}}
 .faq .contact{margin:28px 0 0;font-size:1rem}.faq .contact a{color:var(--pink);font-weight:600}
 </style>
@@ -285,6 +288,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
   <a href="#schedule" data-i="nav_sched">Schedule</a>
   <a href="#partners" data-i="nav_partners">Sponsors</a>
   <a href="#faq" data-i="nav_faq">FAQ</a>
+  <div class="langs mlangs" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="ca" aria-pressed="false">CA</button><button data-lang="es" aria-pressed="false">ES</button></div>
 </div>
 
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -780,7 +784,13 @@ function applyLang() {
   if (document.body.classList.contains("reading")) renderDoc();
 }
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => {
+  // keep the same block in view when the texts change length
+  const hh = document.querySelector("header").offsetHeight;
+  const mid = (hh + innerHeight) / 2, blocks = [...document.querySelectorAll("main .panel, main .band h2, main .band .wrap > *")].filter(el => el.offsetParent);
+  const keep = blocks.find(el => { const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }) || blocks.find(el => el.getBoundingClientRect().bottom > hh + 8);
+  const before = keep ? keep.getBoundingClientRect().top : 0;
   lang = b.dataset.lang; try { localStorage.setItem("lswh-lang", lang); } catch (e) {} applyLang();
+  if (keep) window.scrollBy({top: keep.getBoundingClientRect().top - before, behavior: "instant"});
 }));
 
 /* mobile menu */
