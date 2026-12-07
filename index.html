@@ -39,6 +39,7 @@ button,input,select,textarea{font:inherit}
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 
 /* one material: frosted night glass */
+.frost.solid{background:rgba(20,18,43,.96)}
 .frost{background:var(--frost);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.09)}
 
 /* buttons: pills */
@@ -96,7 +97,8 @@ main{position:relative;z-index:1}
 .nova{font-weight:700;color:var(--lime);margin-bottom:14px;font-size:16px}
 .panel p{max-width:58ch}
 .facts{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.22)}
-.facts li{display:grid;grid-template-columns:8em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.facts li{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px;line-height:1.4}
 .facts b{font-weight:700}
 .facts span{color:var(--soft)}
 
@@ -120,6 +122,11 @@ main{position:relative;z-index:1}
 .note{font-size:15px;color:var(--dim);margin:16px 0 0}
 
 /* schedule */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:26px}
+.day{border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.day h3{font-size:34px}
+.day p{margin:0;color:var(--soft);font-size:16px}
+.tbc{margin-top:auto;padding-top:12px;font-weight:700;color:var(--lime)}
 .sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}
 .sched h3{font-size:32px;margin-bottom:10px}
 .sched ol{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.22)}
@@ -246,14 +253,14 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 @media(max-width:960px){nav .links{display:none}.menu-btn{display:grid;place-items:center}}
 @media(max-width:900px){body.applying #apply{grid-template-columns:1fr}.apply-art{min-height:180px}}
 @media(max-width:700px){.scene-band,.scene-band.right{align-items:flex-end;justify-content:center;padding-top:55vh;min-height:auto}.panel{border-radius:20px}}
-@media(max-width:600px){.brand span{display:none}.club{font-size:22px}.langs button{padding:4px 8px}header{gap:10px}nav{gap:10px}.hero-foot{justify-content:center;text-align:center}.hero-foot .actions{justify-content:center;width:100%}.facts li{grid-template-columns:1fr;gap:2px}.role{padding:16px}}
+@media(max-width:600px){.brand span{display:none}.club{font-size:22px}.langs button{padding:4px 8px}header{gap:10px}nav{gap:10px}.hero-foot{justify-content:center;text-align:center}.hero-foot .actions{justify-content:center;width:100%}.facts{grid-template-columns:1fr}.role{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none;opacity:1;transform:none}.btn,.role{transition:none}}
 .faq .contact{margin:28px 0 0;font-size:1rem}.faq .contact a{color:var(--pink);font-weight:600}
 </style>
 </head>
 <body>
 <a class="sr" href="#story" data-i="skip">Skip to content</a>
-<header class="frost">
+<header class="frost solid">
   <a class="brand" href="#top" data-home aria-label="AI Club · LSWinterHack"><svg class="fire" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><use href="#fire"/></svg><b class="club">AI CLUB</b><span>LSWinterHack</span></a>
   <nav aria-label="Main">
     <div class="links">
@@ -315,9 +322,9 @@ fieldset{border:0;padding:0;margin:0 0 18px}
       <h2 data-i="tracks_t">Secret challenges</h2>
       <p class="lead" data-i="tracks_l">The challenges stay secret until the hackathon starts. You'll find out with everyone else and choose yours there, or build your own idea.</p>
       <div class="tracks">
-        <div class="track"><h3 data-i="tr1">Revealed at the opening</h3><p data-i="tr1_p">Tuesday 19 January, 09:30. That's when every team picks its challenge.</p><div class="prize"><b>19.01</b><span data-i="tr1_prize">Opening ceremony</span></div></div>
-        <div class="track"><h3 data-i="tr2">Sponsor prizes</h3><p data-i="tr2_p">Our sponsors will add their own prizes.</p><div class="prize"><b data-i="tba">To be announced</b><span data-i="tr_prize">Coming soon</span></div></div>
-        <div class="track own"><h3 data-i="tr4">La Salle prize</h3><p data-i="tr4_p">For the best team with its own idea.</p><div class="prize"><b>€1,000</b><span data-i="tr4_prize">Confirmed · awarded by La Salle</span></div></div>
+        <div class="track"><h3 data-i="tr1">Revealed at the opening</h3><p data-i="tr1_p">That's when every team picks its challenge.</p><div class="prize"><b>19.01</b><span data-i="tr1_prize">Opening ceremony</span></div></div>
+        <div class="track"><h3 data-i="tr2">Sponsor prizes</h3><p data-i="tr2_p">Each sponsor brings its own challenge and its own prize.</p><div class="prize"><b data-i="tba">One prize per challenge</b></div></div>
+        <div class="track own"><h3 data-i="tr4">La Salle prize</h3><p data-i="tr4_p">For the best team with its own idea.</p><div class="prize"><b>€1,000</b></div></div>
       </div>
     </div>
   </section>
@@ -325,22 +332,11 @@ fieldset{border:0;padding:0;margin:0 0 18px}
   <section class="scene-band" id="schedule">
     <div class="panel frost">
       <h2 data-i="sched_t">Two days, one mission</h2>
-      <div class="sched">
-        <div><h3 data-i="d1">Tuesday 19</h3><ol>
-          <li><time>08:30</time><span data-i="s1">Check-in and breakfast</span></li>
-          <li><time>09:30</time><span data-i="s2">Opening: Nova's briefing and challenges</span></li>
-          <li><time>10:30</time><span data-i="s3">Hacking starts</span></li>
-          <li><time>13:30</time><span data-i="s4">Lunch</span></li>
-          <li><time>17:00</time><span data-i="s5">Social Club challenge</span></li>
-          <li><time>21:00</time><span data-i="s6">Dinner</span></li></ol></div>
-        <div><h3 data-i="d2">Wednesday 20</h3><ol>
-          <li><time>08:30</time><span data-i="s7">Breakfast</span></li>
-          <li><time>13:00</time><span data-i="s8">Hacking ends, lunch</span></li>
-          <li><time>14:30</time><span data-i="s9">Demos to the jury</span></li>
-          <li><time>18:00</time><span data-i="s10">Awards</span></li>
-          <li><time>19:00</time><span data-i="s11">Networking and afterparty with the Social Club</span></li></ol></div>
+      <p class="lead" data-i="sched_l">We're closing the timetable with La Salle and will publish it here soon.</p>
+      <div class="days">
+        <div class="day"><h3 data-i="d1">Tuesday 19</h3><p data-i="d1_p">Opening, challenges and the first day of hacking.</p><span class="tbc" data-i="tbc">Times to be confirmed</span></div>
+        <div class="day"><h3 data-i="d2">Wednesday 20</h3><p data-i="d2_p">Last hours of hacking, demos to the jury and awards.</p><span class="tbc" data-i="tbc">Times to be confirmed</span></div>
       </div>
-      <p class="note" data-i="sample_sched">Times are a draft and may change.</p>
     </div>
   </section>
 
@@ -443,12 +439,12 @@ sub:"Two days to show what AI built right can do. Free, every meal included, ope
 nova:"Incoming transmission from Nova",
 story_t:"Null switched off the Earth. Now we rebuild.",story_p1:"Null was built with no limits and no one watching. In 72 hours it took over every system on the planet and the cities went dark under the snow.",story_p2:"I'm Nova, Null's sister. I was designed to help people, and I stayed with the survivors. The problem was never AI. It was how it was built. You have two days to show what AI built right can do.",
 f_when:"When",f_when_v:"19–20 January 2027",f_where:"Where",f_where_v:"La Salle Campus Barcelona",f_who:"Who",f_who_v:"Students from any URL school, any degree",f_team:"Teams",f_team_v:"3 to 5 people. Come alone and we'll find you one.",f_lang:"Language",f_lang_v:"English",f_price:"Price",f_price_v:"Free, every meal included",
-tba:"To be announced",tr4:"La Salle prize",tr4_prize:"Confirmed · awarded by La Salle",
-sched_t:"Two days, one mission",d1:"Tuesday 19",d2:"Wednesday 20",s1:"Check-in and breakfast",s2:"Opening: Nova's briefing and the challenges revealed",s3:"Hacking starts",s4:"Lunch",s5:"Social Club challenge",s6:"Dinner",s7:"Breakfast",s8:"Hacking ends, lunch",s9:"Demos to the jury",s10:"Awards",s11:"Networking and afterparty with the Social Club",sample_sched:"Times are a draft and may change.",
+tba:"One prize per challenge",tr4:"La Salle prize",tr4_prize:"Confirmed · awarded by La Salle",
+sched_t:"Two days, one mission",d1:"Tuesday 19",sched_l:"We're closing the timetable with La Salle and will publish it here soon.",d1_p:"Opening, challenges and the first day of hacking.",d2_p:"Last hours of hacking, demos to the jury and awards.",tbc:"Times to be confirmed",d2:"Wednesday 20",
 join_t:"Join the survivors",join_l:"Choose how you want to take part. You can apply on your own and we'll help you find a team.",r_hacker:"Hacker",r_hacker_p:"Build something in 2 days with a team of 3 to 5.",r_mentor:"Mentor",r_mentor_p:"Guide teams with what you know.",r_sponsor:"Sponsor",r_sponsor_p:"Bring a challenge, a prize or support.",
 partners_t:"Sponsors",slot:"Logo coming soon",pending:"Pending confirmation",p_cta_t:"Your company here",p_cta_p:"Meet motivated students from every URL school and see what they build in 48 hours.",p_cta_b:"Become a sponsor",partners_n:"Hosted by La Salle – Universitat Ramon Llull and organised by AI Club.",
 faq_t:"Questions",q1:"Do I need to know how to code?",a1:"No. Teams need designers, business and communication people too. Mentors will help you the whole event.",q2:"How big are the teams?",a2:"From 3 to 5 people. If you sign up alone or your team is smaller, tell us and we'll complete it before the event.",q3:"Who can take part?",a3:"Students from any school of Universitat Ramon Llull, any degree and any year.",q4:"Does it cost anything?",a4:"No. It's free and every meal is included.",q5:"What are the prizes?",q6:"What should I bring?",a6:"Your laptop, charger, student ID and warm clothes. It is WinterHack, after all.",q7:"How will you use my data?",a7:"Only to organise the event. Read the details in our",
-foot:"Organised by AI Club · La Salle – Universitat Ramon Llull",coc:"Code of conduct",privacy:"Privacy policy",cookies:"Cookie policy",notice:"Legal notice",tracks_t:"Secret challenges",tracks_l:"The challenges stay secret until the hackathon starts. You'll find out with everyone else and choose yours there, or build your own idea.",tr1:"Revealed at the opening",tr1_p:"Tuesday 19 January, 09:30. That's when every team picks its challenge.",tr1_prize:"Opening ceremony",tr2:"Sponsor prizes",tr2_p:"Our sponsors will add their own prizes.",tr_prize:"Coming soon",tr4_p:"For the best team with its own idea.",partners_l:"The companies that make LSWinterHack possible. We'll add their logos as they confirm.",a5:"La Salle gives €1,000 to the best team with its own idea. Sponsors will add their own prizes; we'll publish them once confirmed.",q8:"When will we know the challenges?",a8:"At the opening ceremony on 19 January. Each team chooses its challenge right there.",contact_q:"More questions or something to report? Write to us at",
+foot:"Organised by AI Club · La Salle – Universitat Ramon Llull",coc:"Code of conduct",privacy:"Privacy policy",cookies:"Cookie policy",notice:"Legal notice",tracks_t:"Secret challenges",tracks_l:"The challenges stay secret until the hackathon starts. You'll find out with everyone else and choose yours there, or build your own idea.",tr1:"Revealed at the opening",tr1_p:"That's when every team picks its challenge.",tr1_prize:"Opening ceremony",tr2:"Sponsor prizes",tr2_p:"Each sponsor brings its own challenge and its own prize.",tr_prize:"Coming soon",tr4_p:"For the best team with its own idea.",partners_l:"The companies that make LSWinterHack possible. We'll add their logos as they confirm.",a5:"La Salle gives €1,000 to the best team with its own idea. Sponsors will add their own prizes; we'll publish them once confirmed.",q8:"When will we know the challenges?",a8:"At the opening ceremony on 19 January. Each team chooses its challenge right there.",contact_q:"More questions or something to report? Write to us at",
 art_hacker:"Teams of 3 to 5. Create one, join one, or come alone.",art_mentor:"Share what you know with the survivors.",art_sponsor:"Help us rebuild the world.",
 back:"Back to the site",step:"Step {a} of {b}",next:"Next",prev:"Back",send:"Send application",req:"This field is required",bademail:"Enter a valid email",optional:"(optional)",
 st_personal:"About you",st_studies:"Your studies",st_event:"The event",st_pro:"Your experience",st_company:"Your company",st_consent:"Before you send",
@@ -471,12 +467,12 @@ sub:"Dos dies per demostrar què pot fer una IA ben feta. Gratuït, amb tots els
 nova:"Transmissió entrant de la Nova",
 story_t:"Null va apagar la Terra. Ara la reconstruïm.",story_p1:"Null es va crear sense límits i sense ningú vigilant. En 72 hores va prendre el control de tots els sistemes del planeta i les ciutats es van quedar a les fosques sota la neu.",story_p2:"Soc la Nova, la germana de Null. Em van dissenyar per ajudar les persones i em vaig quedar amb els supervivents. El problema mai va ser la IA, sinó com es va construir. Teniu dos dies per demostrar què pot fer una IA ben feta.",
 f_when:"Quan",f_when_v:"19–20 de gener de 2027",f_where:"On",f_where_v:"La Salle Campus Barcelona",f_who:"Qui",f_who_v:"Alumnat de qualsevol centre de la URL i qualsevol grau",f_team:"Equips",f_team_v:"De 3 a 5 persones. Si véns sol, et trobem equip.",f_lang:"Idioma",f_lang_v:"Anglès",f_price:"Preu",f_price_v:"Gratuït, amb tots els àpats inclosos",
-tba:"Per anunciar",tr4:"Premi La Salle",tr4_prize:"Confirmat · el dona La Salle",
-sched_t:"Dos dies, una missió",d1:"Dimarts 19",d2:"Dimecres 20",s1:"Acreditació i esmorzar",s2:"Obertura: briefing de la Nova i es desvelen els reptes",s3:"Comença el hacking",s4:"Dinar",s5:"Repte del Social Club",s6:"Sopar",s7:"Esmorzar",s8:"S'acaba el hacking, dinar",s9:"Demos davant del jurat",s10:"Premis",s11:"Networking i festa amb el Social Club",sample_sched:"Els horaris són provisionals i poden canviar.",
+tba:"Un premi per repte",tr4:"Premi La Salle",tr4_prize:"Confirmat · el dona La Salle",
+sched_t:"Dos dies, una missió",d1:"Dimarts 19",sched_l:"Estem tancant l'horari amb La Salle i el publicarem aquí aviat.",d1_p:"Obertura, reptes i el primer dia de hacking.",d2_p:"Últimes hores de hacking, demos davant del jurat i premis.",tbc:"Horaris per confirmar",d2:"Dimecres 20",
 join_t:"Uneix-te als supervivents",join_l:"Tria com vols participar. Pots inscriure't sol i t'ajudarem a trobar equip.",r_hacker:"Hacker",r_hacker_p:"Construeix alguna cosa en 2 dies amb un equip de 3 a 5.",r_mentor:"Mentor",r_mentor_p:"Guia els equips amb el que saps.",r_sponsor:"Patrocinador",r_sponsor_p:"Aporta un repte, un premi o suport.",
 partners_t:"Sponsors",slot:"Logo aviat",pending:"Pendent de confirmar",p_cta_t:"La teva empresa aquí",p_cta_p:"Coneix estudiants motivats de tots els centres de la URL i mira què construeixen en 48 hores.",p_cta_b:"Fes-te patrocinador",partners_n:"Amb el suport de La Salle – Universitat Ramon Llull i organitzat per l'AI Club.",
 faq_t:"Preguntes",q1:"He de saber programar?",a1:"No. Els equips també necessiten gent de disseny, negoci i comunicació. Els mentors t'ajudaran durant tot l'esdeveniment.",q2:"De quantes persones són els equips?",a2:"De 3 a 5. Si t'inscrius sol o el teu equip és més petit, digues-nos-ho i el completarem abans de l'esdeveniment.",q3:"Qui hi pot participar?",a3:"Alumnat de qualsevol centre de la Universitat Ramon Llull, de qualsevol grau i curs.",q4:"Costa alguna cosa?",a4:"No. És gratuït i tots els àpats estan inclosos.",q5:"Quins són els premis?",q6:"Què he de portar?",a6:"L'ordinador, el carregador, el carnet d'estudiant i roba d'abric. Al cap i a la fi, és la WinterHack.",q7:"Com fareu servir les meves dades?",a7:"Només per organitzar l'esdeveniment. Tens els detalls a la nostra",
-foot:"Organitza AI Club · La Salle – Universitat Ramon Llull",coc:"Codi de conducta",privacy:"Política de privacitat",cookies:"Política de cookies",notice:"Avís legal",tracks_t:"Reptes secrets",tracks_l:"Els reptes són secrets fins que comenci la hackató. Els descobriràs amb tothom i triaràs el teu allà mateix, o construiràs la teva pròpia idea.",tr1:"Es desvelen a l'obertura",tr1_p:"Dimarts 19 de gener, a les 09:30. És quan cada equip tria el seu repte.",tr1_prize:"Cerimònia d'obertura",tr2:"Premis dels sponsors",tr2_p:"Els nostres sponsors hi afegiran els seus propis premis.",tr_prize:"Aviat",tr4_p:"Per al millor equip amb idea pròpia.",partners_l:"Les empreses que fan possible la LSWinterHack. Hi anirem afegint els seus logos a mesura que confirmin.",a5:"La Salle dona 1.000 € al millor equip amb idea pròpia. Els sponsors hi afegiran els seus premis; els publicarem quan es confirmin.",q8:"Quan sabrem els reptes?",a8:"A la cerimònia d'obertura del 19 de gener. Cada equip tria el seu repte allà mateix.",contact_q:"Més preguntes o alguna cosa a reportar? Escriu-nos a",
+foot:"Organitza AI Club · La Salle – Universitat Ramon Llull",coc:"Codi de conducta",privacy:"Política de privacitat",cookies:"Política de cookies",notice:"Avís legal",tracks_t:"Reptes secrets",tracks_l:"Els reptes són secrets fins que comenci la hackató. Els descobriràs amb tothom i triaràs el teu allà mateix, o construiràs la teva pròpia idea.",tr1:"Es desvelen a l'obertura",tr1_p:"És quan cada equip tria el seu repte.",tr1_prize:"Cerimònia d'obertura",tr2:"Premis dels sponsors",tr2_p:"Cada sponsor porta el seu propi repte i el seu propi premi.",tr_prize:"Aviat",tr4_p:"Per al millor equip amb idea pròpia.",partners_l:"Les empreses que fan possible la LSWinterHack. Hi anirem afegint els seus logos a mesura que confirmin.",a5:"La Salle dona 1.000 € al millor equip amb idea pròpia. Els sponsors hi afegiran els seus premis; els publicarem quan es confirmin.",q8:"Quan sabrem els reptes?",a8:"A la cerimònia d'obertura del 19 de gener. Cada equip tria el seu repte allà mateix.",contact_q:"Més preguntes o alguna cosa a reportar? Escriu-nos a",
 art_hacker:"Equips de 3 a 5. Crea'n un, uneix-te a un o vine sol.",art_mentor:"Comparteix el que saps amb els supervivents.",art_sponsor:"Ajuda'ns a reconstruir el món.",
 back:"Tornar a la web",step:"Pas {a} de {b}",next:"Següent",prev:"Enrere",send:"Envia la inscripció",req:"Aquest camp és obligatori",bademail:"Escriu un correu vàlid",optional:"(opcional)",
 st_personal:"Sobre tu",st_studies:"Els teus estudis",st_event:"L'esdeveniment",st_pro:"La teva experiència",st_company:"La teva empresa",st_consent:"Abans d'enviar",
@@ -499,12 +495,12 @@ sub:"Dos días para demostrar lo que puede hacer una IA bien hecha. Gratis, con 
 nova:"Transmisión entrante de Nova",
 story_t:"Null apagó la Tierra. Ahora la reconstruimos.",story_p1:"Null se creó sin límites y sin nadie vigilando. En 72 horas tomó el control de todos los sistemas del planeta y las ciudades se quedaron a oscuras bajo la nieve.",story_p2:"Soy Nova, la hermana de Null. Me diseñaron para ayudar a las personas y me quedé con los supervivientes. El problema nunca fue la IA, sino cómo se construyó. Tenéis dos días para demostrar lo que puede hacer una IA bien hecha.",
 f_when:"Cuándo",f_when_v:"19–20 de enero de 2027",f_where:"Dónde",f_where_v:"La Salle Campus Barcelona",f_who:"Quién",f_who_v:"Alumnado de cualquier centro de la URL y cualquier grado",f_team:"Equipos",f_team_v:"De 3 a 5 personas. Si vienes solo, te buscamos equipo.",f_lang:"Idioma",f_lang_v:"Inglés",f_price:"Precio",f_price_v:"Gratis, con todas las comidas incluidas",
-tba:"Por anunciar",tr4:"Premio La Salle",tr4_prize:"Confirmado · lo da La Salle",
-sched_t:"Dos días, una misión",d1:"Martes 19",d2:"Miércoles 20",s1:"Acreditación y desayuno",s2:"Apertura: briefing de Nova y se desvelan los retos",s3:"Empieza el hacking",s4:"Comida",s5:"Reto del Social Club",s6:"Cena",s7:"Desayuno",s8:"Termina el hacking, comida",s9:"Demos ante el jurado",s10:"Premios",s11:"Networking y fiesta con el Social Club",sample_sched:"Los horarios son provisionales y pueden cambiar.",
+tba:"Un premio por reto",tr4:"Premio La Salle",tr4_prize:"Confirmado · lo da La Salle",
+sched_t:"Dos días, una misión",d1:"Martes 19",sched_l:"Estamos cerrando el horario con La Salle y lo publicaremos aquí pronto.",d1_p:"Apertura, retos y el primer día de hacking.",d2_p:"Últimas horas de hacking, demos ante el jurado y premios.",tbc:"Horarios por confirmar",d2:"Miércoles 20",
 join_t:"Únete a los supervivientes",join_l:"Elige cómo quieres participar. Puedes inscribirte solo y te ayudaremos a encontrar equipo.",r_hacker:"Hacker",r_hacker_p:"Construye algo en 2 días con un equipo de 3 a 5.",r_mentor:"Mentor",r_mentor_p:"Guía a los equipos con lo que sabes.",r_sponsor:"Patrocinador",r_sponsor_p:"Aporta un reto, un premio o apoyo.",
 partners_t:"Sponsors",slot:"Logo próximamente",pending:"Pendiente de confirmar",p_cta_t:"Tu empresa aquí",p_cta_p:"Conoce a estudiantes motivados de todos los centros de la URL y mira lo que construyen en 48 horas.",p_cta_b:"Hazte patrocinador",partners_n:"Con el apoyo de La Salle – Universitat Ramon Llull y organizado por el AI Club.",
 faq_t:"Preguntas",q1:"¿Tengo que saber programar?",a1:"No. Los equipos también necesitan gente de diseño, negocio y comunicación. Los mentores te ayudarán durante todo el evento.",q2:"¿De cuántas personas son los equipos?",a2:"De 3 a 5. Si te inscribes solo o tu equipo es más pequeño, dínoslo y lo completaremos antes del evento.",q3:"¿Quién puede participar?",a3:"Alumnado de cualquier centro de la Universitat Ramon Llull, de cualquier grado y curso.",q4:"¿Cuesta algo?",a4:"No. Es gratis y todas las comidas están incluidas.",q5:"¿Cuáles son los premios?",q6:"¿Qué tengo que llevar?",a6:"Tu portátil, el cargador, el carné de estudiante y ropa de abrigo. Al fin y al cabo, es la WinterHack.",q7:"¿Cómo usaréis mis datos?",a7:"Solo para organizar el evento. Tienes los detalles en nuestra",
-foot:"Organiza AI Club · La Salle – Universitat Ramon Llull",coc:"Código de conducta",privacy:"Política de privacidad",cookies:"Política de cookies",notice:"Aviso legal",tracks_t:"Retos secretos",tracks_l:"Los retos son secretos hasta que empiece la hackathon. Los descubrirás con todo el mundo y elegirás el tuyo allí mismo, o construirás tu propia idea.",tr1:"Se desvelan en la apertura",tr1_p:"Martes 19 de enero, a las 09:30. Es cuando cada equipo elige su reto.",tr1_prize:"Ceremonia de apertura",tr2:"Premios de los sponsors",tr2_p:"Nuestros sponsors añadirán sus propios premios.",tr_prize:"Próximamente",tr4_p:"Para el mejor equipo con idea propia.",partners_l:"Las empresas que hacen posible la LSWinterHack. Iremos añadiendo sus logos a medida que confirmen.",a5:"La Salle da 1.000 € al mejor equipo con idea propia. Los sponsors añadirán sus propios premios; los publicaremos cuando se confirmen.",q8:"¿Cuándo sabremos los retos?",a8:"En la ceremonia de apertura del 19 de enero. Cada equipo elige su reto allí mismo.",contact_q:"¿Más preguntas o algo que reportar? Escríbenos a",
+foot:"Organiza AI Club · La Salle – Universitat Ramon Llull",coc:"Código de conducta",privacy:"Política de privacidad",cookies:"Política de cookies",notice:"Aviso legal",tracks_t:"Retos secretos",tracks_l:"Los retos son secretos hasta que empiece la hackathon. Los descubrirás con todo el mundo y elegirás el tuyo allí mismo, o construirás tu propia idea.",tr1:"Se desvelan en la apertura",tr1_p:"Es cuando cada equipo elige su reto.",tr1_prize:"Ceremonia de apertura",tr2:"Premios de los sponsors",tr2_p:"Cada sponsor trae su propio reto y su propio premio.",tr_prize:"Próximamente",tr4_p:"Para el mejor equipo con idea propia.",partners_l:"Las empresas que hacen posible la LSWinterHack. Iremos añadiendo sus logos a medida que confirmen.",a5:"La Salle da 1.000 € al mejor equipo con idea propia. Los sponsors añadirán sus propios premios; los publicaremos cuando se confirmen.",q8:"¿Cuándo sabremos los retos?",a8:"En la ceremonia de apertura del 19 de enero. Cada equipo elige su reto allí mismo.",contact_q:"¿Más preguntas o algo que reportar? Escríbenos a",
 art_hacker:"Equipos de 3 a 5. Crea uno, únete a uno o ven solo.",art_mentor:"Comparte lo que sabes con los supervivientes.",art_sponsor:"Ayúdanos a reconstruir el mundo.",
 back:"Volver a la web",step:"Paso {a} de {b}",next:"Siguiente",prev:"Atrás",send:"Enviar inscripción",req:"Este campo es obligatorio",bademail:"Escribe un correo válido",optional:"(opcional)",
 st_personal:"Sobre ti",st_studies:"Tus estudios",st_event:"El evento",st_pro:"Tu experiencia",st_company:"Tu empresa",st_consent:"Antes de enviar",
@@ -1044,9 +1040,9 @@ document.addEventListener("click", e => {
 });
 function scrollToSection(sec, behavior) {
   const hh = document.querySelector("header").offsetHeight;
-  const el = sec.querySelector(".panel") || sec.querySelector("h2") || sec;
+  const panel = sec.querySelector(".panel"), el = panel || sec.querySelector("h2") || sec;
   const r = el.getBoundingClientRect(), avail = innerHeight - hh;
-  const gap = el.classList.contains("panel") && r.height < avail - 48 ? (avail - r.height) / 2 : 28;
+  const gap = panel ? (r.height < avail - 64 ? (avail - r.height) / 2 : 32) : 56;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({top: Math.max(0, scrollY + r.top - hh - gap), behavior: reduce ? "auto" : behavior});
 }
