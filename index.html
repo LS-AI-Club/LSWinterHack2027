@@ -70,6 +70,11 @@ nav .links a:hover{color:#fff}
 .mlangs{display:none}
 header .btn{white-space:nowrap}
 .place,.sub,.hero h1{text-wrap:balance}
+.sound-btn{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#2A2650;color:#F4F1F6;cursor:pointer;flex:none}
+.sound-btn svg{width:20px;height:20px}
+.sound-btn .off,.sound-btn[aria-pressed="false"] .on{display:none}
+.sound-btn[aria-pressed="false"] .off{display:block}
+.sound-btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .menu-btn{display:none;background:none;border:0;color:#F4F1F6;width:44px;height:44px;border-radius:50%;cursor:pointer}
 .menu-btn svg{width:22px;height:22px}
 
@@ -255,11 +260,12 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 #mnav.open{display:flex}
 #mnav a{padding:12px 0;font-size:20px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
 
+@media(max-width:360px){.club{font-size:20px}.brand{gap:8px}header .btn.small{padding-inline:11px;font-size:14px}}
 @media(max-width:960px){nav .links{display:none}.menu-btn{display:grid;place-items:center}}
 @media(max-width:900px){body.applying #apply{grid-template-columns:1fr}.apply-art{min-height:180px}.apply-form.soon{justify-content:flex-start}.apply-form.soon .back{position:static}.apply-form.soon .done{padding:8px 0 24px}}
 @media(max-width:600px){.partners{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.partner{padding:8px;min-height:0;border-radius:16px}.partner .slot{height:72px;font-size:13px;line-height:1.25;text-align:center;padding:0 6px}.partner .badge{display:none}.partner.cta{grid-column:1/-1;padding:20px}}
 @media(max-width:700px){.scene-band,.scene-band.right{align-items:flex-end;justify-content:center;padding-top:55vh;min-height:auto}.panel{border-radius:20px}}
-@media(max-width:600px){nav .langs{display:none}#mnav .mlangs{display:flex;align-self:flex-start;margin-top:14px}#mnav .mlangs button{min-height:40px;padding:6px 16px;font-size:16px}.brand span{display:none}.club{font-size:22px}.langs button{padding:4px 8px}header{gap:10px}nav{gap:10px}.hero-foot{justify-content:center;text-align:center}.hero-foot .actions{justify-content:center;width:100%}.facts{grid-template-columns:1fr}.role{padding:16px}}
+@media(max-width:600px){header{gap:10px}.brand{flex:none}nav{gap:6px}header .btn.small{padding-inline:14px}.menu-btn{width:38px}.sound-btn{width:38px;height:38px}nav .langs{display:none}#mnav .mlangs{display:flex;align-self:flex-start;margin-top:14px}#mnav .mlangs button{min-height:40px;padding:6px 16px;font-size:16px}.brand span{display:none}.club{font-size:22px}.langs button{padding:4px 8px}header{gap:10px}nav{gap:10px}.hero-foot{justify-content:center;text-align:center}.hero-foot .actions{justify-content:center;width:100%}.facts{grid-template-columns:1fr}.role{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none;opacity:1;transform:none}.btn,.role{transition:none}}
 .faq .contact{margin:28px 0 0;font-size:1rem}.faq .contact a{color:var(--pink);font-weight:600}
 </style>
@@ -279,6 +285,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
     <div class="langs" role="group" aria-label="Language">
       <button data-lang="en" aria-pressed="true">EN</button><button data-lang="ca" aria-pressed="false">CA</button><button data-lang="es" aria-pressed="false">ES</button>
     </div>
+    <button class="sound-btn" type="button" aria-pressed="true" aria-label="Sound on" title="Sound on"><svg class="on" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 6h3v4H2zM5 5h1v6H5zM6 4h1v8H6zM7 3h1v10H7zM10 6h1v4h-1zM12 4h1v8h-1zM11 5h1v1h-1zM11 10h1v1h-1z"/></svg><svg class="off" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 6h3v4H2zM5 5h1v6H5zM6 4h1v8H6zM7 3h1v10H7zM10 5h1v1h-1zM11 6h1v1h-1zM12 7h1v2h-1zM13 6h1v1h-1zM14 5h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1z"/></svg></button>
     <button class="btn pink small" data-go="hacker" data-i="apply">Apply</button>
     <button class="menu-btn" aria-expanded="false" aria-controls="mnav" data-menu><span class="sr" data-i="menu">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </nav>
@@ -441,7 +448,7 @@ const CONFIG = {
 
 /* ---------- interface text ---------- */
 const T = {
-en:{skip:"Skip to content",menu:"Menu",nav_story:"Story",nav_tracks:"Challenges",nav_sched:"Schedule",nav_partners:"Sponsors",nav_faq:"FAQ",apply:"Apply",
+en:{skip:"Skip to content",menu:"Menu",snd_on:"Sound on",snd_off:"Sound off",nav_story:"Story",nav_tracks:"Challenges",nav_sched:"Schedule",nav_partners:"Sponsors",nav_faq:"FAQ",apply:"Apply",
 sub:"Two days to show what AI built right can do. Free, every meal included, open to every URL student.",date:"19–20 JAN 2027",place:"La Salle Campus Barcelona · Teams of 3 to 5",apply_hacker:"Apply as a hacker",other_roles:"Mentor or sponsor",
 nova:"Incoming transmission from Nova",
 story_t:"Null switched off the Earth. Now we rebuild.",story_p1:"Null was built with no limits and no one watching. In 72 hours it took over every system on the planet and the cities went dark under the snow.",story_p2:"I'm Nova, Null's sister. I was designed to help people, and I stayed with the survivors. The problem was never AI. It was how it was built. You have two days to show what AI built right can do.",
@@ -469,7 +476,7 @@ st_mode:"How do you want to take part?",m_create:"Create a team",m_create_p:"You
 done_create:"{team} is ready",done_create_p:"Share this code with your teammates so they can join. Teams need 3 to 5 people; if you end up with fewer, we'll help you complete it.",copy:"Copy code",copy_link:"Copy invite link",copied:"Copied",done_join_t:"You're in!",done_join:"Welcome to {team}. The team now has {n} of {max} people. We'll send the details to {e}.",done_solo:"Thanks, {n}. We'll find you a team and write to {e}.",
 soon_t:"Applications open soon",soon_p:"We are getting the last details ready with La Salle. Applications will open here in the coming weeks.",soon_sp:"Want to sponsor or mentor? Write to us now at",proto:"Prototype: until it's connected to Microsoft, data is only saved in this browser.",doc_back:"Back to the site",doc_updated:"Last updated: {d}",pend:"[pending]"},
 
-ca:{skip:"Ves al contingut",menu:"Menú",nav_story:"Història",nav_tracks:"Reptes",nav_sched:"Horari",nav_partners:"Sponsors",nav_faq:"FAQ",apply:"Inscriu-t'hi",
+ca:{skip:"Ves al contingut",menu:"Menú",snd_on:"So activat",snd_off:"So desactivat",nav_story:"Història",nav_tracks:"Reptes",nav_sched:"Horari",nav_partners:"Sponsors",nav_faq:"FAQ",apply:"Inscriu-t'hi",
 sub:"Dos dies per demostrar què pot fer una IA ben feta. Gratuït, amb tots els àpats inclosos i obert a tot l'alumnat de la URL.",date:"19–20 GEN 2027",place:"La Salle Campus Barcelona · Equips de 3 a 5",apply_hacker:"Inscriu-t'hi com a hacker",other_roles:"Mentor o patrocinador",
 nova:"Transmissió entrant de la Nova",
 story_t:"Null va apagar la Terra. Ara la reconstruïm.",story_p1:"Null es va crear sense límits i sense ningú vigilant. En 72 hores va prendre el control de tots els sistemes del planeta i les ciutats es van quedar a les fosques sota la neu.",story_p2:"Soc la Nova, la germana de Null. Em van dissenyar per ajudar les persones i em vaig quedar amb els supervivents. El problema mai va ser la IA, sinó com es va construir. Teniu dos dies per demostrar què pot fer una IA ben feta.",
@@ -497,7 +504,7 @@ st_mode:"Com vols participar?",m_create:"Crear un equip",m_create_p:"Rebràs un 
 done_create:"{team} ja està a punt",done_create_p:"Comparteix aquest codi amb el teu equip perquè s'hi pugui unir. Els equips han de tenir de 3 a 5 persones; si en sou menys, us ajudarem a completar-lo.",copy:"Copia el codi",copy_link:"Copia l'enllaç d'invitació",copied:"Copiat",done_join_t:"Ja hi ets!",done_join:"Benvingut/da a {team}. L'equip ja té {n} de {max} persones. T'enviarem els detalls a {e}.",done_solo:"Gràcies, {n}. Et trobarem equip i t'escriurem a {e}.",
 soon_t:"Les inscripcions s'obren aviat",soon_p:"Estem enllestint els últims detalls amb La Salle. Les inscripcions s'obriran aquí en les properes setmanes.",soon_sp:"Vols ser sponsor o mentor? Escriu-nos ja a",proto:"Prototip: fins que es connecti a Microsoft, les dades només es guarden en aquest navegador.",doc_back:"Tornar a la web",doc_updated:"Última actualització: {d}",pend:"[pendent]"},
 
-es:{skip:"Ir al contenido",menu:"Menú",nav_story:"Historia",nav_tracks:"Retos",nav_sched:"Horario",nav_partners:"Sponsors",nav_faq:"FAQ",apply:"Inscríbete",
+es:{skip:"Ir al contenido",menu:"Menú",snd_on:"Sonido activado",snd_off:"Sonido desactivado",nav_story:"Historia",nav_tracks:"Retos",nav_sched:"Horario",nav_partners:"Sponsors",nav_faq:"FAQ",apply:"Inscríbete",
 sub:"Dos días para demostrar lo que puede hacer una IA bien hecha. Gratis, con todas las comidas incluidas y abierta a todo el alumnado de la URL.",date:"19–20 ENE 2027",place:"La Salle Campus Barcelona · Equipos de 3 a 5",apply_hacker:"Inscríbete como hacker",other_roles:"Mentor o patrocinador",
 nova:"Transmisión entrante de Nova",
 story_t:"Null apagó la Tierra. Ahora la reconstruimos.",story_p1:"Null se creó sin límites y sin nadie vigilando. En 72 horas tomó el control de todos los sistemas del planeta y las ciudades se quedaron a oscuras bajo la nieve.",story_p2:"Soy Nova, la hermana de Null. Me diseñaron para ayudar a las personas y me quedé con los supervivientes. El problema nunca fue la IA, sino cómo se construyó. Tenéis dos días para demostrar lo que puede hacer una IA bien hecha.",
@@ -783,6 +790,7 @@ function applyLang() {
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   if (document.body.classList.contains("applying")) renderForm();
   if (document.body.classList.contains("reading")) renderDoc();
+  if (window.sfxLabel) sfxLabel();
 }
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => {
   // keep the same block in view when the texts change length
@@ -1260,6 +1268,58 @@ function frame() {
   composer.render();
 }
 frame();
+}
+</script>
+<script>
+/* sound effects: tiny 8-bit sounds made with the Web Audio API (no files). Off/on is remembered per browser. */
+{
+  const btn = document.querySelector(".sound-btn");
+  let on = true; try { on = localStorage.getItem("lswh-sound") !== "off"; } catch (e) {}
+  let ac = null, master = null, novaDone = false;
+  const ctx = () => {
+    if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); master = ac.createGain(); master.gain.value = 0.32; master.connect(ac.destination); }
+    if (ac.state === "suspended") ac.resume();
+    return ac;
+  };
+  // one note: type, start/end frequency, length, volume, delay
+  function tone(type, f1, f2, len, vol = 0.12, delay = 0) {
+    const a = ctx(); if (!a) return;
+    const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f1, t); if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + len);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + len + 0.02);
+  }
+  const SFX = {
+    blip:  () => { tone("square", 660, 990, 0.07, 0.07); },
+    tick:  () => { tone("triangle", 880, 700, 0.045, 0.12); },
+    open:  () => { tone("sine", 320, 720, 0.09, 0.16); },
+    close: () => { tone("sine", 620, 300, 0.08, 0.12); },
+    start: () => { [523, 659, 784, 1047].forEach((f, i) => tone("square", f, f, 0.07, 0.06, i * 0.06)); },
+    nova:  () => { [1046, 1318, 1568].forEach((f, i) => tone("triangle", f, f * 1.01, 0.09, 0.1, i * 0.11)); tone("sine", 2093, 1568, 0.25, 0.05, 0.36); },
+    on:    () => { tone("square", 523, 523, 0.06, 0.06); tone("square", 784, 784, 0.08, 0.06, 0.07); },
+  };
+  const play = n => { if (on && SFX[n]) SFX[n](); };
+  window.sfx = play;
+  const LBL = {en: ["Sound on", "Sound off"], ca: ["So activat", "So desactivat"], es: ["Sonido activado", "Sonido desactivado"]};
+  window.sfxLabel = () => { const l = (LBL[document.documentElement.lang] || LBL.en)[on ? 0 : 1]; btn.setAttribute("aria-label", l); btn.title = l; btn.setAttribute("aria-pressed", on); };
+  sfxLabel();
+  btn.addEventListener("click", () => {
+    on = !on; try { localStorage.setItem("lswh-sound", on ? "on" : "off"); } catch (e) {}
+    sfxLabel(); if (on) SFX.on();
+  });
+  // what each control sounds like
+  document.addEventListener("click", e => {
+    const el = e.target.closest("button, a, summary"); if (!el || el === btn) return;
+    if (el.matches("summary")) return play(el.parentElement.open ? "close" : "open");
+    if (el.matches("[data-go]")) return play("start");
+    if (el.matches("[data-lang], [data-menu]") || (el.matches("a") && (el.getAttribute("href") || "").startsWith("#"))) return play("tick");
+    if (el.matches("button, .btn")) return play("blip");
+  }, true);
+  // Nova's incoming transmission, once, the first time the story comes into view after the visitor has interacted
+  const story = document.querySelector("#story .panel");
+  if (story && "IntersectionObserver" in window) new IntersectionObserver((es, io) => {
+    if (es.some(x => x.isIntersecting) && ac && !novaDone) { novaDone = true; play("nova"); io.disconnect(); }
+  }, {threshold: 0.45}).observe(story);
 }
 </script>
 </body>
