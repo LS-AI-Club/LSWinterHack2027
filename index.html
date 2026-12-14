@@ -1231,8 +1231,6 @@ function strike(b, t) {
     jag(f, sx, sy, sx + dir * (8 + Math.random() * 14), sy - 12 - Math.random() * 16, 1.6, 0.45);
   });
   b.parts.forEach(m => { lay(m, b.z, 0); m.visible = true; });
-  const quiet = document.body.classList.contains("applying") || document.body.classList.contains("reading");
-  if (!quiet && window.sfx && Math.random() < 0.7) setTimeout(() => window.sfx("thunder", 0.55 + Math.random() * 0.45), 180 + Math.random() * 420);
 }
 const bolts = [makeBolt(), makeBolt()];
 let nextStrike = 2.5, storm = 0;
@@ -1359,19 +1357,6 @@ frame();
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
     o.connect(g); g.connect(master); o.start(t); o.stop(t + len + 0.02);
   }
-  // thunder: a crack of crunchy 8-bit noise that gets coarser and darker as it rolls away, plus a low drop
-  function thunder(vol = 1) {
-    const a = ctx(); if (!a) return;
-    const t = a.currentTime, len = 2.6, sr = a.sampleRate, buf = a.createBuffer(1, Math.floor(sr * len), sr), d = buf.getChannelData(0);
-    let hold = 0, val = 0;
-    for (let i = 0; i < d.length; i++) { if (hold-- <= 0) { val = Math.random() * 2 - 1; hold = 5 + Math.floor(i / sr * 26); } d[i] = val; }
-    const src = a.createBufferSource(), lp = a.createBiquadFilter(), g = a.createGain(); src.buffer = buf;
-    lp.type = "lowpass"; lp.frequency.setValueAtTime(1500, t); lp.frequency.exponentialRampToValueAtTime(80, t + len);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.42 * vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.12 * vol, t + 0.32);
-    g.gain.linearRampToValueAtTime(0.2 * vol, t + 0.75); g.gain.exponentialRampToValueAtTime(0.06 * vol, t + 1.4); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    src.connect(lp); lp.connect(g); g.connect(master); src.start(t); src.stop(t + len);
-    tone("sine", 74, 30, 1.7, 0.2 * vol);
-  }
   const SFX = {
     blip:  () => { tone("square", 660, 990, 0.07, 0.07); },
     tick:  () => { tone("triangle", 880, 700, 0.045, 0.12); },
@@ -1380,13 +1365,8 @@ frame();
     start: () => { [523, 659, 784, 1047].forEach((f, i) => tone("square", f, f, 0.07, 0.06, i * 0.06)); },
     nova:  () => { [1046, 1318, 1568].forEach((f, i) => tone("triangle", f, f * 1.01, 0.09, 0.1, i * 0.11)); tone("sine", 2093, 1568, 0.25, 0.05, 0.36); },
     on:    () => { tone("square", 523, 523, 0.06, 0.06); tone("square", 784, 784, 0.08, 0.06, 0.07); },
-    // the storm only makes sound once the visitor has interacted and audio is already running
-    thunder: v => { if (ac && ac.state === "running") thunder(v); },
   };
-  const play = (n, arg) => { if (on && SFX[n]) SFX[n](arg); };
-  // browsers only allow audio after a gesture: the first tap or key press wakes it up so the storm can be heard
-  const wake = () => { if (on) ctx(); if (ac && ac.state === "running") ["pointerdown", "pointerup", "keydown"].forEach(e => removeEventListener(e, wake, true)); };
-  ["pointerdown", "pointerup", "keydown"].forEach(e => addEventListener(e, wake, true));
+  const play = n => { if (on && SFX[n]) SFX[n](); };
   window.sfx = play;
   const LBL = {en: ["Sound on", "Sound off"], ca: ["So activat", "So desactivat"], es: ["Sonido activado", "Sonido desactivado"]};
   window.sfxLabel = () => { const l = (LBL[document.documentElement.lang] || LBL.en)[on ? 0 : 1]; btn.setAttribute("aria-label", l); btn.title = l; btn.setAttribute("aria-pressed", on); };
